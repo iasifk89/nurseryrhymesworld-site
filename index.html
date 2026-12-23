@@ -249,6 +249,37 @@
   }
   @media (max-width: 420px) { .socials { grid-template-columns: 1fr; } }
 .ks-brand-wordmark{position:relative;display:inline-block;isolation:isolate;overflow:hidden;font-family:system-ui,sans-serif;font-size:18px;font-weight:750;line-height:1.15;letter-spacing:1px;text-align:left;text-transform:none;--ks-light-content:""}.ks-brand-line{display:inline-block;animation:none!important;transform:none!important;opacity:1!important;color:#effdff!important;text-shadow:0 0 5px #8afaffdd,0 0 13px #33cdffc9,0 0 20px #0d8eff77}.ks-brand-line2{font-size:.72em;color:#ddf5ff!important;text-shadow:0 0 5px #9cfaffcc,0 0 13px #159be8bb}.ks-brand-wordmark::after{content:var(--ks-light-content);position:absolute;inset:-5px -18px;pointer-events:none;background:linear-gradient(112deg,transparent 24%,#2896b51a 35%,#49c7dd73 43%,#79dbe8c9 50%,#37a8cf85 56%,#1b78a92b 64%,transparent 76%);mix-blend-mode:screen;transform:translateX(-135%);animation:ksBrandSweep 2.05s .4s ease-in-out infinite alternate both}@keyframes ksBrandSweep{from{transform:translateX(-135%)}to{transform:translateX(135%)}}@media(prefers-reduced-motion:reduce){.ks-brand-wordmark::after{animation:none!important;display:none}}.ksn-brand-box,.company-link{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;line-height:1.1}.ksn-brand-box .ksn-round,.company-link .ksn-round{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;border-radius:50%!important;background:white;padding:4px!important;object-fit:contain;box-sizing:border-box;display:block;flex:0 0 38px}.ksn-brand-box .ksn-by,.company-link .ksn-by{font-size:11px;font-weight:400!important;color:#dde8f3!important;text-shadow:none}.ksn-brand-box .ks-brand-wordmark,.company-link .ks-brand-wordmark{color:#e8f1ff!important}@media(max-width:520px){.ksn-brand-box,.company-link{gap:4px!important}.ksn-brand-box .ksn-round,.company-link .ksn-round{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;max-width:29px!important;max-height:29px!important;flex:0 0 29px;padding:3px!important}.ks-brand-wordmark{font-size:13px;letter-spacing:.55px}.ksn-brand-box .ksn-by,.company-link .ksn-by{font-size:9px}}.ksn-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.ksn-lockup .ksn-attribution{display:block;color:#d9eaf3!important;font-size:9px;font-weight:400!important;letter-spacing:0;text-shadow:none!important;line-height:1.1}.ksn-brand-box,.company-link{background:#09182c!important;border-color:#355570!important}.ksn-brand-box .ks-brand-wordmark,.company-link .ks-brand-wordmark{line-height:1.08}@media(max-width:520px){.ksn-lockup .ksn-attribution{font-size:8px}}.topbar .ksn-brand-box{background:#09182c;border:1px solid #32556c;border-radius:12px;padding:7px 10px;flex-shrink:0}.topbar .ksn-brand-box .ks-brand-wordmark{text-decoration:none}.topbar .ksn-brand-box:hover{border-color:#38c5e1}.topbar .brand{min-width:0}.topbar .brand img{flex:0 0 44px}@media(max-width:520px){.topbar{gap:7px}.topbar .brand{font-size:.85rem;gap:5px;line-height:1.15}.topbar .brand img{width:32px;height:32px;flex-basis:32px}.topbar .ksn-brand-box{padding:5px 6px}}
+
+/* Professional, compact homepage hierarchy: one hero, actionable video, then social panel. */
+.hero{padding:clamp(28px,3vw,48px) 0 clamp(32px,4vw,64px);background:radial-gradient(ellipse at 75% 25%,#ffffff99,transparent 45%),linear-gradient(135deg,var(--sky),#edf8ff)}
+.hero-grid{max-width:1440px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,76px)}
+.hero-copy{min-width:0}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 13px;border-radius:999px;background:#fff9;color:var(--ink);font:700 .78rem system-ui,sans-serif;letter-spacing:.12em}
+.hero-kicker span{color:#21866b}
+.wordmark .line1{font-size:clamp(2.25rem,4.3vw,3.65rem);line-height:1.1;letter-spacing:-.025em}
+.blocks{gap:8px;margin-top:12px}.blocks span{width:clamp(39px,5vw,61px);font-size:clamp(1.6rem,3vw,2.5rem);border-radius:12px}.blocks .gap{width:5px}
+.hero .lede{margin-top:20px;max-width:46ch;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.65}
+.hero-cta{margin-top:24px;gap:12px}.hero-cta .btn{padding:12px 20px;font-size:1.05rem}.hero-primary{background:var(--ink);color:#fff;box-shadow:0 4px 0 #122256}.hero-primary:hover{background:#344b8e}.hero-primary:active{transform:translateY(2px)}.hero-secondary{border:1px solid #cce2f4}
+.screen{max-width:560px;transform:none;padding:7px;border-radius:26px;background:#fff;box-shadow:0 10px 30px #22306b20,0 4px 0 #b0d8ef}
+.screen img{display:block;border-radius:20px;width:100%;height:auto;object-fit:contain}
+.screen .tag{left:16px;bottom:16px;transform:none;box-shadow:0 2px 8px #22306b20;padding:7px 12px;font-size:.94rem}
+#watch{padding:clamp(36px,5vw,64px) 0;background:#fff}
+#watch .wrap{max-width:1600px;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:center}
+.follow-section{padding:clamp(28px,3vw,46px) 0;background:#eaf7ff}
+.follow-section .wrap{max-width:1600px}
+.follow-band{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,3vw,40px);margin:0;padding:clamp(20px,2.7vw,36px);text-align:left;border-radius:26px;background:#fff;box-shadow:0 4px 15px #22306b0e;border:1px solid #dcecf7}
+.follow-copy{min-width:0}
+.band-title{font-size:clamp(1.5rem,2.2vw,2rem);margin:0 0 10px}
+.band-lede{margin:0 0 18px;max-width:48ch;line-height:1.6}
+.band-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.band-row .btn{padding:11px 12px;border-radius:12px;font-size:.94rem;gap:8px;line-height:1.3;min-width:0;box-shadow:none;overflow-wrap:anywhere}
+.band-row .btn svg{width:20px;height:20px}.band-row .btn-lab{min-width:0;overflow-wrap:anywhere}
+.band-row .btn-lab small{font-size:.69em}
+.banner-art{width:100%;max-width:680px;margin:0 auto}
+.banner-art img{border:0;border-radius:18px;box-shadow:none;filter:none;display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:860px){.hero{padding:28px 0 38px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy{text-align:center}.hero-kicker,.hero-cta{justify-content:center}.hero .lede{margin-inline:auto}.blocks{justify-content:center}.screen{max-width:min(100%,520px)}#watch .wrap{grid-template-columns:1fr}.follow-band{grid-template-columns:1fr;gap:24px}.follow-copy{text-align:center}.band-lede{margin-inline:auto}.banner-art{max-width:560px}.hero-cta .btn{justify-content:center}}
+@media(max-width:420px){.band-row{grid-template-columns:1fr}.hero-cta .btn{width:100%}.hero-kicker{font-size:.7rem}.blocks span{width:clamp(36px,11vw,48px)}}
+
 </style>
 </head>
 <body id="top">
@@ -260,6 +291,7 @@
       <nav aria-label="Sections">
         <a href="#watch">Watch</a>
         <a href="#cast">Cast</a>
+        <a href="#follow">Follow</a>
         <a href="#parents">Viewers</a>
         <a href="#feedback">Feedback</a>
       </nav>
@@ -271,7 +303,8 @@
 <div class="hero">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
+      <div class="hero-copy">
+        <p class="hero-kicker">SING <span>•</span> LEARN <span>•</span> GROW</p>
         <h1 class="wordmark">
           <span class="line1">Nursery Rhymes</span>
           <span class="blocks" aria-label="World Z">
@@ -279,30 +312,14 @@
           </span>
         </h1>
         <p class="lede">3D sing-along nursery rhymes for little ones aged 2–6. Sing with Hamad, Alayna and friends. There’s a new song every day.</p>
+        <div class="cta-row hero-cta"><a class="btn hero-primary" href="#watch"><span aria-hidden="true">▶</span> Watch newest songs</a><a class="btn btn-ghost hero-secondary" href="#cast">Meet the cast</a></div>
       </div>
       <div class="screen">
         <img src="hero.webp?v=ah5" alt="Hamad and Alayna waving and smiling in a sunny park" width="1000" height="562">
         <span class="tag">Hamad &amp; Alayna</span>
       </div>
     </div>
-    <div class="banner-art">
-      <img src="banner.webp?v=3" alt="Nursery Rhymes World Z banner: Hamad, Alayna and the whole cast with the bus and the subscribe button" width="1584" height="672" loading="lazy">
-    </div>
-    <div class="follow-band">
-      <h2 class="band-title">Follow the family everywhere</h2>
-      <p class="band-lede">Subscribe on YouTube, and follow us on Facebook, Instagram, TikTok and WhatsApp.</p>
-      <div class="cta-row band-row">
-        <a class="btn btn-yt" data-link="subscribe" href="https://www.youtube.com/channel/UCHuJk_CXAflfAHFsubz87yA?sub_confirmation=1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>
-          <span class="btn-lab">Subscribe on YouTube<small>@NurseryRhymesWorldZ</small></span>
-        </a>
-      <a class="btn btn-fb" href="https://www.facebook.com/nurseryrhymesworldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.3 21v-7.5h2.5l.4-2.9h-2.9V8.7c0-.8.2-1.4 1.4-1.4h1.6V4.7a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H7.7v2.9h2.5V21Z"/></svg> <span class="btn-lab">Follow on Facebook<small>@nurseryrhymesworldz</small></span></a>
-      <a class="btn btn-ig" href="https://www.instagram.com/nurseryrhymesworldz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg> <span class="btn-lab">Follow on Instagram<small>@nurseryrhymesworldz</small></span></a>
-      <a class="btn btn-tt" href="https://www.tiktok.com/@nurseryrhymesworldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.1a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.3a5.9 5.9 0 1 0 5 5.8V8.9a7.6 7.6 0 0 0 4.4 1.4V7.2A4.4 4.4 0 0 1 16.6 3Z"/></svg> <span class="btn-lab">Follow on TikTok<small>@nurseryrhymesworldz</small></span></a>
-      <a class="btn btn-pin" href="https://www.pinterest.com/nurseryrhymesworlz" target="_blank" rel="noopener"><span class="btn-lab">Follow on Pinterest<small>@nurseryrhymesworlz</small></span></a>
-      <a class="btn btn-wa" href="https://whatsapp.com/channel/0029VbECNArDjiOZgkcerT3m" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg> <span class="btn-lab">Follow on WhatsApp<small>Nursery Rhymes World Z channel</small></span></a>
-      </div>
-    </div>
+
   </div>
 </div>
 
@@ -317,8 +334,29 @@
     </div>
   </section>
 
-
-
+  <section id="follow" class="follow-section" aria-label="Follow Nursery Rhymes World Z">
+    <div class="wrap">
+      <div class="follow-band"><div class="follow-copy">
+      <h2 class="band-title">Follow the family everywhere</h2>
+      <p class="band-lede">Subscribe on YouTube, and follow us on Facebook, Instagram, TikTok and WhatsApp.</p>
+      <div class="cta-row band-row">
+        <a class="btn btn-yt" data-link="subscribe" href="https://www.youtube.com/channel/UCHuJk_CXAflfAHFsubz87yA?sub_confirmation=1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>
+          <span class="btn-lab">Subscribe on YouTube<small>@NurseryRhymesWorldZ</small></span>
+        </a>
+      <a class="btn btn-fb" href="https://www.facebook.com/nurseryrhymesworldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.3 21v-7.5h2.5l.4-2.9h-2.9V8.7c0-.8.2-1.4 1.4-1.4h1.6V4.7a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H7.7v2.9h2.5V21Z"/></svg> <span class="btn-lab">Follow on Facebook<small>@nurseryrhymesworldz</small></span></a>
+      <a class="btn btn-ig" href="https://www.instagram.com/nurseryrhymesworldz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg> <span class="btn-lab">Follow on Instagram<small>@nurseryrhymesworldz</small></span></a>
+      <a class="btn btn-tt" href="https://www.tiktok.com/@nurseryrhymesworldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.1a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.3a5.9 5.9 0 1 0 5 5.8V8.9a7.6 7.6 0 0 0 4.4 1.4V7.2A4.4 4.4 0 0 1 16.6 3Z"/></svg> <span class="btn-lab">Follow on TikTok<small>@nurseryrhymesworldz</small></span></a>
+      <a class="btn btn-pin" href="https://www.pinterest.com/nurseryrhymesworlz" target="_blank" rel="noopener"><span class="btn-lab">Follow on Pinterest<small>@nurseryrhymesworlz</small></span></a>
+      <a class="btn btn-wa" href="https://whatsapp.com/channel/0029VbECNArDjiOZgkcerT3m" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg> <span class="btn-lab">Follow on WhatsApp<small>Nursery Rhymes World Z channel</small></span></a>
+      </div>
+    </div>
+      <div class="banner-art">
+      <img src="banner.webp?v=3" alt="Nursery Rhymes World Z banner: Hamad, Alayna and the whole cast with the bus and the subscribe button" width="1584" height="672" loading="lazy">
+    </div>
+    </div>
+    </div>
+  </section>
 
   <section id="cast" class="cast">
     <div class="wrap">
