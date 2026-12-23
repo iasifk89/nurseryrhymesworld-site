@@ -359,19 +359,7 @@
 @media(prefers-reduced-motion:reduce){.soap-bubble-rails,.soap-character-rails{display:none!important}}
 @media print{.soap-bubble-rails,.soap-character-rails{display:none!important}}
 
-/* Cheerful, deliberately subtle sprite bounce. Shared inherited values keep the
-   actual ring and launch coordinates aligned through the movement. */
-@property --nrw-hamad-x{syntax:"<length>";inherits:true;initial-value:0px}
-@property --nrw-hamad-y{syntax:"<length>";inherits:true;initial-value:0px}
-@property --nrw-alayna-x{syntax:"<length>";inherits:true;initial-value:0px}
-@property --nrw-alayna-y{syntax:"<length>";inherits:true;initial-value:0px}
-@media(prefers-reduced-motion:no-preference){html.nrw-play-motion{animation:nrw-hamad-play 3.6s ease-in-out infinite,nrw-alayna-play 4.2s .32s ease-in-out infinite}}
-@keyframes nrw-hamad-play{0%,100%{--nrw-hamad-x:0px;--nrw-hamad-y:0px}22%{--nrw-hamad-x:1px;--nrw-hamad-y:-3px}43%{--nrw-hamad-x:3px;--nrw-hamad-y:-8px}66%{--nrw-hamad-x:0px;--nrw-hamad-y:-3px}84%{--nrw-hamad-x:-2px;--nrw-hamad-y:-1px}}
-@keyframes nrw-alayna-play{0%,100%{--nrw-alayna-x:0px;--nrw-alayna-y:0px}24%{--nrw-alayna-x:-2px;--nrw-alayna-y:-4px}46%{--nrw-alayna-x:-3px;--nrw-alayna-y:-9px}69%{--nrw-alayna-x:0px;--nrw-alayna-y:-3px}86%{--nrw-alayna-x:2px;--nrw-alayna-y:-1px}}
-.soap-bubble-machine.soap-character.left{transform:translate3d(var(--nrw-hamad-x,0px),var(--nrw-hamad-y,0px),0)}
-.soap-bubble-machine.soap-character.right{transform:translate3d(var(--nrw-alayna-x,0px),var(--nrw-alayna-y,0px),0)}
-.soap-stream.left{--origin-x:calc(var(--character-edge) + var(--character-w)*.8373 + var(--nrw-hamad-x,0px));--origin-y:calc(var(--machine-bottom) + var(--character-w)*.6769 - var(--nrw-hamad-y,0px))}
-.soap-stream.right{--origin-x:calc(var(--character-edge) + var(--character-w)*.8528 - var(--nrw-alayna-x,0px));--origin-y:calc(var(--machine-bottom) + var(--character-w)*.6415 - var(--nrw-alayna-y,0px))}
+/* Static character cutouts; toy-emission coordinates remain aligned with the fixed rings. */
 
 
   /* Independent native channel playlists: Shorts first, full songs second. */
@@ -669,8 +657,6 @@
 </footer>
 
 
-<script>/* Static fallback for browsers without typed CSS variables. */
-if(window.CSS&&typeof window.CSS.registerProperty==="function")document.documentElement.classList.add("nrw-play-motion");</script>
 <script>
   const fbForm = document.getElementById("fbForm");
   const fbStatus = document.getElementById("fbStatus");
