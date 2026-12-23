@@ -280,11 +280,64 @@
 @media(max-width:860px){.hero{padding:28px 0 38px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy{text-align:center}.hero-kicker,.hero-cta{justify-content:center}.hero .lede{margin-inline:auto}.blocks{justify-content:center}.screen{max-width:min(100%,520px)}#watch .wrap{grid-template-columns:1fr}.follow-band{grid-template-columns:1fr;gap:24px}.follow-copy{text-align:center}.band-lede{margin-inline:auto}.banner-art{max-width:560px}.hero-cta .btn{justify-content:center}}
 @media(max-width:420px){.band-row{grid-template-columns:1fr}.hero-cta .btn{width:100%}.hero-kicker{font-size:.7rem}.blocks span{width:clamp(36px,11vw,48px)}}
 
+
+/* Decorative, CSS/SVG-only motion: no new requests or JavaScript. */
+.site-header{isolation:isolate;background:linear-gradient(180deg,#bce9ff,var(--sky))}
+.site-header>.wrap{position:relative;z-index:2}
+.header-sky{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.header-sky svg{width:100%;height:100%;display:block;opacity:.62}
+.cloud-drift{animation:nrw-cloud-drift 38s ease-in-out infinite alternate;transform-box:fill-box}
+.playful-rails{pointer-events:none;position:fixed;inset:0;z-index:8;overflow:hidden;display:none}
+.float-shape{position:absolute;bottom:-80px;display:block;animation:nrw-float var(--duration) var(--delay) linear infinite;opacity:.3;will-change:transform;pointer-events:none}
+.float-shape.left{left:var(--lane)}.float-shape.right{right:var(--lane)}
+.float-shape.balloon{width:25px;height:31px;border-radius:50% 50% 46% 46%;box-shadow:inset 4px 4px 0 #fff7;background:var(--float-color,#f7a5ba)}
+.float-shape.balloon::after{content:"";position:absolute;top:29px;left:9px;width:7px;height:7px;background:var(--float-color,#f7a5ba);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.float-shape.balloon::before{content:"";position:absolute;top:35px;left:12px;width:2px;height:18px;border-radius:50%;background:#8f9bbf}
+.float-shape.bubble{width:17px;height:17px;border:1px solid #66b9d9;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff 0 12%,#d9f5ff 20%,#80d8ef55 70%);opacity:.5}
+.float-shape.pink{--float-color:#ef93b3}.float-shape.blue{--float-color:#92c5f3}.float-shape.gold{--float-color:#f2c96b}.float-shape.green{--float-color:#9bdbaa}
+.footer-landscape{background:#d5f4ff;overflow:hidden;width:100%;line-height:0}
+.footer-landscape svg{display:block;width:100%;height:auto;max-height:250px;margin:0 auto}
+.scene-clouds{animation:nrw-cloud-drift 42s ease-in-out infinite alternate}
+.scene-waves{animation:nrw-waves 6s ease-in-out infinite alternate}
+.scene-duck{animation:nrw-duck 5s ease-in-out infinite alternate}
+.scene-boat{animation:nrw-boat 4s ease-in-out infinite alternate;transform-origin:1342px 187px}
+.cow-tail{animation:nrw-tail 3.5s ease-in-out infinite alternate;transform-origin:-18px 34px}
+@keyframes nrw-cloud-drift{from{translate:-12px 0}to{translate:24px 0}}
+@keyframes nrw-float{0%{transform:translate3d(0,0,0) rotate(-7deg);opacity:0}12%{opacity:.3}50%{transform:translate3d(3px,-55vh,0) rotate(7deg)}88%{opacity:.3}100%{transform:translate3d(0,-115vh,0) rotate(-7deg);opacity:0}}
+@keyframes nrw-waves{from{translate:0 0}to{translate:7px 0}}
+@keyframes nrw-duck{from{translate:-5px 0}to{translate:9px -2px}}
+@keyframes nrw-boat{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes nrw-tail{from{rotate:-4deg}to{rotate:8deg}}
+@media(min-width:1200px) and (prefers-reduced-motion:no-preference){.playful-rails{display:block}}
+@media(max-width:600px){.header-sky svg{opacity:.35}.footer-landscape svg{min-height:60px;max-height:130px}}
+@media(prefers-reduced-motion:reduce){.cloud-drift,.scene-clouds,.scene-waves,.scene-duck,.scene-boat,.cow-tail{animation:none!important}.playful-rails{display:none!important}}
+@media print{.playful-rails,.header-sky{display:none!important}}
+
 </style>
 </head>
 <body id="top">
+<div class="playful-rails" aria-hidden="true">
+  <span class="float-shape balloon left pink" style="--delay:-2s;--duration:24s;--lane:5px"></span>
+  <span class="float-shape bubble left aqua" style="--delay:-13s;--duration:28s;--lane:11px"></span>
+  <span class="float-shape balloon left gold" style="--delay:-19s;--duration:33s;--lane:1px"></span>
+  <span class="float-shape balloon right blue" style="--delay:-8s;--duration:29s;--lane:4px"></span>
+  <span class="float-shape bubble right pink" style="--delay:-21s;--duration:35s;--lane:10px"></span>
+  <span class="float-shape balloon right green" style="--delay:-1s;--duration:31s;--lane:0px"></span>
+</div>
 
 <header class="site-header">
+  <div class="header-sky" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <g class="cloud-drift" fill="#fff" opacity=".72">
+      <path d="M-50 68q-18 0-18-12t19-13q7-20 25-20 21 0 29 18 21-5 28 10 20 0 20 17Z" transform="translate(60 -17)"/>
+      <path d="M0 70q-13 0-13-12t16-13q6-20 25-20 24 0 31 17 16-6 25 7 17 2 17 14v7Z" transform="translate(269 7) scale(1.2)"/>
+      <path d="M0 70q-16 0-16-14t21-13q7-20 28-20 23 0 29 17 18-5 25 10 18 1 18 20Z" transform="translate(636 -19) scale(.8)"/>
+      <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(1012 5) scale(1.1)"/>
+      <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(1390 -14) scale(.9)"/>
+    </g>
+    <g fill="#fff" opacity=".34"><ellipse cx="180" cy="95" rx="92" ry="11"/><ellipse cx="890" cy="95" rx="88" ry="13"/></g>
+  </svg>
+</div>
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="#top"><img src="logo.webp?v=5" alt="" width="44" height="44">Nursery Rhymes World Z</a>
@@ -440,6 +493,43 @@
   </section>
 </main>
 
+<div class="footer-landscape" aria-hidden="true">
+  <svg viewBox="0 0 1440 232" preserveAspectRatio="xMidYMid meet" focusable="false">
+    <defs>
+      <linearGradient id="nrw-sky" x2="0" y2="1"><stop stop-color="#d5f4ff"/><stop offset="1" stop-color="#f3fbff"/></linearGradient>
+      <linearGradient id="nrw-field" x2="0" y2="1"><stop stop-color="#a7df84"/><stop offset="1" stop-color="#69bb69"/></linearGradient>
+      <linearGradient id="nrw-sea" x2="0" y2="1"><stop stop-color="#6ddbee"/><stop offset="1" stop-color="#27a9d3"/></linearGradient>
+    </defs>
+    <path fill="url(#nrw-sky)" d="M0 0h1440v232H0z"/>
+    <circle cx="132" cy="42" r="25" fill="#ffe39b"/><g stroke="#ffedb2" stroke-width="4" stroke-linecap="round"><path d="M132 9V1M132 84v-8M99 42h-9M174 42h-9M108 18l-7-7M156 18l7-7M108 66l-7 7M156 66l7 7"/></g>
+    <g fill="#fff" opacity=".92" class="scene-clouds"><path d="M290 49c-13 0-18-11-10-19 5-5 10-6 17-5 3-13 15-18 27-12 7-6 22-4 27 7 14-2 25 5 24 15 0 8-7 14-19 14z"/><path d="M830 44c-16 0-23-10-16-20 5-5 11-7 18-6 4-13 16-18 28-12 8-6 23-4 28 8 14-2 25 7 25 17 0 8-8 13-20 13z"/><path d="M1220 63c-15 0-21-11-13-19 5-5 11-7 18-5 4-12 15-17 27-11 8-6 22-4 28 7 14-2 24 6 24 16 0 7-8 12-20 12z"/></g>
+    <path d="M0 107Q147 48 315 104T640 91Q800 50 970 115T1280 103Q1430 67 1440 94V232H0Z" fill="#c4e8a5"/>
+    <path d="M0 147Q170 92 340 132T650 121Q829 82 1030 156L1125 232H0Z" fill="url(#nrw-field)"/>
+    <path d="M985 160Q1070 135 1147 164Q1260 126 1440 144v88H1002z" fill="#f8dc94"/>
+    <path d="M1054 178Q1164 147 1252 173T1440 151v81H1082Z" fill="url(#nrw-sea)"/>
+    <g fill="none" stroke="#e9fbff" stroke-width="3.5" stroke-linecap="round" opacity=".82" class="scene-waves"><path d="M1133 193q18-8 35 0t35 0m48 17q18-8 35 0t35 0m42-28q15-7 30 0t30 0"/><path d="M1112 220q15-7 30 0t31 0m184-4q15-7 30 0t31 0"/></g>
+    <g transform="translate(192 96)"><rect x="0" y="14" width="94" height="66" rx="5" fill="#e77b66"/><path d="M-9 20 47-15 103 20Z" fill="#b64f54"/><path d="M37 80V40h20v40" fill="#fff2d7"/><rect x="13" y="32" width="14" height="15" rx="2" fill="#fcf5dc"/><rect x="67" y="32" width="14" height="15" rx="2" fill="#fcf5dc"/><path d="M13 39h14m-7-7v15m47-8h14m-7-7v15" stroke="#b64f54" stroke-width="1.5"/></g>
+    <g fill="#5eaf75" stroke="#428c56" stroke-width="1.8"><path d="M55 152V99" stroke="#8c7556" stroke-width="7"/><circle cx="43" cy="88" r="24"/><circle cx="70" cy="89" r="24"/><circle cx="57" cy="72" r="25"/><path d="M925 149V95" stroke="#8c7556" stroke-width="7"/><circle cx="911" cy="83" r="24"/><circle cx="939" cy="84" r="24"/><circle cx="925" cy="69" r="25"/></g>
+    <g stroke="#efcf99" stroke-width="5" stroke-linecap="round"><path d="M310 150h135m-135 20h135"/><path d="M318 142v41m40-41v41m40-41v41m40-41v41"/></g>
+    <!-- Cow, with softly animated tail -->
+    <g transform="translate(490 128)">
+      <ellipse cx="31" cy="83" rx="64" ry="8" fill="#377e50" opacity=".15"/>
+      <g stroke="#70594e" stroke-width="3.5" fill="none" stroke-linecap="round" class="cow-tail"><path d="M-18 34q-17 8-13 23"/><path d="M-31 55l-2 7" stroke-width="6"/></g>
+      <rect x="-3" y="49" width="11" height="31" rx="5" fill="#fdf8ee" stroke="#5b494a" stroke-width="2"/><rect x="48" y="48" width="11" height="32" rx="5" fill="#fdf8ee" stroke="#5b494a" stroke-width="2"/><path d="M-3 75h11v5H-3zm51 0h11v5H48z" fill="#54494e"/>
+      <ellipse cx="24" cy="35" rx="47" ry="30" fill="#fffdf5" stroke="#5b494a" stroke-width="2"/><path d="M-12 20q15-15 30 1t-4 26q-19 8-29-10zM39 18q25-9 29 11-5 18-22 16t-7-27z" fill="#4b484c"/>
+      <g transform="translate(59 26)"><path d="M-14-20q-17-16-21 0l17 8m28-8q16-16 20 0l-17 8" fill="#f7e0b1" stroke="#5b494a" stroke-width="2"/><ellipse cx="-20" cy="-6" rx="14" ry="8" fill="#f5b9bd" transform="rotate(18 -20 -6)"/><ellipse cx="20" cy="-6" rx="14" ry="8" fill="#f5b9bd" transform="rotate(-18 20 -6)"/><ellipse cy="1" rx="24" ry="23" fill="#fffdf5" stroke="#5b494a" stroke-width="2"/><circle cx="-8" cy="-1" r="2.8" fill="#343344"/><circle cx="8" cy="-1" r="2.8" fill="#343344"/><ellipse cy="12" rx="17" ry="10" fill="#f6adb3"/><circle cx="-6" cy="12" r="2" fill="#ab6a72"/><circle cx="6" cy="12" r="2" fill="#ab6a72"/></g>
+    </g>
+    <!-- Sheep -->
+    <g transform="translate(680 158)"><ellipse cx="12" cy="61" rx="42" ry="6" fill="#377e50" opacity=".13"/><path d="M-7 34v24m35-25v25" stroke="#58565b" stroke-width="7" stroke-linecap="round"/><g fill="#fff9ef" stroke="#cdc7bc" stroke-width="1.6"><circle cx="-16" cy="16" r="18"/><circle cx="1" cy="1" r="20"/><circle cx="24" cy="7" r="19"/><circle cx="38" cy="22" r="17"/><circle cx="12" cy="29" r="24"/></g><ellipse cx="37" cy="23" rx="13" ry="15" fill="#5a5762"/><path d="M27 15l-9-8m29 8 9-7" stroke="#5a5762" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="21" r="2" fill="#fff"/></g>
+    <!-- Hen and little chick -->
+    <g transform="translate(818 166)"><ellipse cx="0" cy="49" rx="30" ry="5" fill="#377e50" opacity=".13"/><path d="M-5 37v12m15-13v13" stroke="#d39239" stroke-width="3.5" stroke-linecap="round"/><path d="M-20 23q-9-17-19-7l15 21" fill="#e39253"/><ellipse cy="25" rx="23" ry="19" fill="#fff3d9" stroke="#be945c" stroke-width="1.5"/><path d="M4 14q4-19 17-17 13 1 10 15l-4 13Z" fill="#fff3d9"/><path d="M18-3q-5-9 0-9t6 3q3-7 6-2t-1 8" fill="#d96c67"/><circle cx="25" cy="4" r="2.5" fill="#4c4250"/><path d="M31 9l9 4-9 4" fill="#edb35c"/><ellipse cx="51" cy="37" rx="13" ry="11" fill="#ffe38d" stroke="#e0ac4f" stroke-width="1.2"/><circle cx="61" cy="29" r="8" fill="#ffe38d"/><circle cx="64" cy="28" r="1.4" fill="#47384b"/><path d="M69 31l6 2-6 3" fill="#df9d47"/></g>
+    <!-- Duck on the small inlet -->
+    <g transform="translate(1174 181)" class="scene-duck"><path d="M-18 25q10 6 34 0" stroke="#d9f9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="11" rx="19" ry="11" fill="#ffe38a"/><circle cx="10" cy="-1" r="10" fill="#ffe38a"/><circle cx="13" cy="-3" r="2.1" fill="#384550"/><path d="M19 1l11 4-11 3" fill="#f6a74a"/><path d="M-13 8q8 4 13 0" fill="none" stroke="#e5af58" stroke-width="2"/></g>
+    <g transform="translate(1342 150)" class="scene-boat"><path d="M-30 34h61l-13 12h-35z" fill="#ef9075" stroke="#a75b55" stroke-width="2"/><path d="M0 34V-11" stroke="#365e7e" stroke-width="2.6"/><path d="M-3-8v40h-25z" fill="#fff9df"/><path d="M4-7v39h24z" fill="#ffcf74"/></g>
+    <g fill="#498c54" opacity=".75"><path d="M22 232l-5-19 9 8 4-13 5 15 7-9-4 18zm119 0l-4-17 8 7 4-11 6 21zm265 0-6-16 10 6 4-14 7 24zm495 0-5-18 9 8 5-14 6 24z"/></g>
+    <g fill="#fff5b9"><circle cx="145" cy="192" r="3"/><circle cx="385" cy="210" r="3"/><circle cx="918" cy="203" r="3"/></g>
+  </svg>
+</div>
 <footer>
   <div class="wrap">
     <div class="row">
