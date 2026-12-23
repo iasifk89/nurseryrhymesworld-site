@@ -81,7 +81,10 @@
   img { max-width: 100%; display: block; }
   a { color: var(--ink); }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--bubble); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .wrap { width: 100%; max-width: none; margin: 0 auto; padding-inline: clamp(20px, 2vw, 96px); }
+  html { scroll-padding-top: 90px; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--sky); padding-block: 12px; box-shadow: 0 2px 0 rgba(34,48,107,.12); }
+  .site-header .topbar { min-height: 48px; }
   h1, h2, h3 { font-family: "Fredoka", system-ui, sans-serif; line-height: 1.1; margin: 0; }
   h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 600; }
   p { margin: 0; }
@@ -89,7 +92,7 @@
   /* ---------- hero: the toy-block wordmark ---------- */
   .hero {
     background: linear-gradient(var(--sky), #e9f7ff 70%);
-    padding: 28px 0 96px;
+    padding: 0 0 96px;
     overflow: hidden;
   }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -99,7 +102,7 @@
   .topbar nav a { text-decoration: none; }
   .topbar nav a:hover { text-decoration: underline; }
 
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; margin-top: 48px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 80px); align-items: center; margin-top: 48px; }
   .wordmark { font-weight: 700; }
   .wordmark .line1 { display: block; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.5px; }
   .blocks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -166,7 +169,7 @@
 
   /* ---------- sections ---------- */
   section { padding: 72px 0; }
-  .split { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(24px, 3vw, 80px); align-items: start; }
   .split p + p { margin-top: 12px; }
   .section-lede { margin-top: 12px; max-width: 46ch; color: var(--ink-soft); }
   .player { aspect-ratio: 16/9; width: 100%; border: 0; border-radius: var(--radius-big); background: var(--ink); }
@@ -192,7 +195,7 @@
   .lists a:hover { border-color: var(--bubble); }
 
   .cast { background: var(--card); }
-  .cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 28px; }
+  .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(150px, 10vw, 280px)), 1fr)); gap: clamp(12px, 1.2vw, 28px); margin-top: 28px; }
   .person { background: #fff; border-radius: var(--radius-small); overflow: hidden; box-shadow: 0 5px 0 var(--sky-deep); margin: 0; }
   .person img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: contain; background: #fff; }
   .person figcaption { padding: 10px 14px 12px; font: 600 1.1rem "Fredoka", sans-serif; }
@@ -227,22 +230,30 @@
   footer .api { color: #b9c3ec; max-width: 70ch; }
 
   @media (max-width: 860px) {
-    .hero-grid, .split { grid-template-columns: 1fr; }
+    .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .site-header { padding-block: 8px; }
+    html { scroll-padding-top: 75px; }
     .socials { grid-template-columns: repeat(2, 1fr); }
     .topbar nav { display: none; }
     .screen { transform: none; }
     .hero { background: linear-gradient(var(--sky), #e9f7ff); padding-bottom: 56px; }
   }
+  @media (min-width: 1800px) {
+    .screen, .player { width: 100%; max-width: 1480px; justify-self: end; }
+    .parents .pic { max-width: 1200px; }
+    .parents li { max-width: 68ch; }
+    .feedback form { max-width: 760px; }
+  }
   @media (max-width: 420px) { .socials { grid-template-columns: 1fr; } }
 .ks-brand-wordmark{position:relative;display:inline-block;isolation:isolate;overflow:hidden;font-family:system-ui,sans-serif;font-size:18px;font-weight:750;line-height:1.15;letter-spacing:1px;text-align:left;text-transform:none;--ks-light-content:""}.ks-brand-line{display:inline-block;animation:none!important;transform:none!important;opacity:1!important;color:#effdff!important;text-shadow:0 0 5px #8afaffdd,0 0 13px #33cdffc9,0 0 20px #0d8eff77}.ks-brand-line2{font-size:.72em;color:#ddf5ff!important;text-shadow:0 0 5px #9cfaffcc,0 0 13px #159be8bb}.ks-brand-wordmark::after{content:var(--ks-light-content);position:absolute;inset:-5px -18px;pointer-events:none;background:linear-gradient(112deg,transparent 24%,#2896b51a 35%,#49c7dd73 43%,#79dbe8c9 50%,#37a8cf85 56%,#1b78a92b 64%,transparent 76%);mix-blend-mode:screen;transform:translateX(-135%);animation:ksBrandSweep 2.05s .4s ease-in-out infinite alternate both}@keyframes ksBrandSweep{from{transform:translateX(-135%)}to{transform:translateX(135%)}}@media(prefers-reduced-motion:reduce){.ks-brand-wordmark::after{animation:none!important;display:none}}.ksn-brand-box,.company-link{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;line-height:1.1}.ksn-brand-box .ksn-round,.company-link .ksn-round{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;border-radius:50%!important;background:white;padding:4px!important;object-fit:contain;box-sizing:border-box;display:block;flex:0 0 38px}.ksn-brand-box .ksn-by,.company-link .ksn-by{font-size:11px;font-weight:400!important;color:#dde8f3!important;text-shadow:none}.ksn-brand-box .ks-brand-wordmark,.company-link .ks-brand-wordmark{color:#e8f1ff!important}@media(max-width:520px){.ksn-brand-box,.company-link{gap:4px!important}.ksn-brand-box .ksn-round,.company-link .ksn-round{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;max-width:29px!important;max-height:29px!important;flex:0 0 29px;padding:3px!important}.ks-brand-wordmark{font-size:13px;letter-spacing:.55px}.ksn-brand-box .ksn-by,.company-link .ksn-by{font-size:9px}}.ksn-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.ksn-lockup .ksn-attribution{display:block;color:#d9eaf3!important;font-size:9px;font-weight:400!important;letter-spacing:0;text-shadow:none!important;line-height:1.1}.ksn-brand-box,.company-link{background:#09182c!important;border-color:#355570!important}.ksn-brand-box .ks-brand-wordmark,.company-link .ks-brand-wordmark{line-height:1.08}@media(max-width:520px){.ksn-lockup .ksn-attribution{font-size:8px}}.topbar .ksn-brand-box{background:#09182c;border:1px solid #32556c;border-radius:12px;padding:7px 10px;flex-shrink:0}.topbar .ksn-brand-box .ks-brand-wordmark{text-decoration:none}.topbar .ksn-brand-box:hover{border-color:#38c5e1}.topbar .brand{min-width:0}.topbar .brand img{flex:0 0 44px}@media(max-width:520px){.topbar{gap:7px}.topbar .brand{font-size:.85rem;gap:5px;line-height:1.15}.topbar .brand img{width:32px;height:32px;flex-basis:32px}.topbar .ksn-brand-box{padding:5px 6px}}
 </style>
 </head>
-<body>
+<body id="top">
 
-<header class="hero">
+<header class="site-header">
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="#top" id="top"><img src="logo.webp?v=5" alt="" width="44" height="44">Nursery Rhymes World Z</a>
+      <a class="brand" href="#top"><img src="logo.webp?v=5" alt="" width="44" height="44">Nursery Rhymes World Z</a>
       <nav aria-label="Sections">
         <a href="#watch">Watch</a>
         <a href="#cast">Cast</a>
@@ -251,7 +262,11 @@
       </nav>
       <a class="ksn-brand-box" href="https://www.ksnexsoltech.com/" aria-label="A product of KSNEXSOL Technologies"><img class="ksn-round" src="https://www.ksnexsoltech.com/branding/apple-touch-icon-v3.png" alt="" width="38" height="38"><span class="ksn-lockup"><span class="ksn-attribution">A product of</span><span class="ks-brand-wordmark"><span class="ks-brand-line">KSNEXSOL</span><br><span class="ks-brand-line ks-brand-line2">TECHNOLOGIES</span></span></span></a>
     </div>
+  </div>
+</header>
 
+<div class="hero">
+  <div class="wrap">
     <div class="hero-grid">
       <div>
         <h1 class="wordmark">
@@ -286,7 +301,7 @@
       </div>
     </div>
   </div>
-</header>
+</div>
 
 <main>
   <section id="watch">
