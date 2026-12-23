@@ -365,13 +365,27 @@
   /* Independent native channel playlists: Shorts first, full songs second. */
   #watch .watch-heading{text-align:center;margin-bottom:24px}
   #watch .watch-heading .section-lede{margin-inline:auto;max-width:64ch}
-  .watch-pair{display:grid;grid-template-columns:minmax(0,clamp(200px,24%,290px)) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start;max-width:1280px;margin-inline:auto}
-  .watch-panel{min-width:0;padding:clamp(12px,1.5vw,20px);background:var(--card);border:2px solid var(--sky-deep);border-radius:var(--radius-big);box-shadow:0 4px 0 var(--sky-deep);text-align:center}
+  .watch-pair{--watch-gap:clamp(16px,2.5vw,36px);--watch-pad:clamp(12px,1.5vw,20px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--watch-gap);align-items:stretch;max-width:1280px;margin-inline:auto}
+  .watch-panel{min-width:0;padding:var(--watch-pad);background:var(--card);border:2px solid var(--sky-deep);border-radius:var(--radius-big);box-shadow:0 4px 0 var(--sky-deep);text-align:center}
   .watch-panel h3{font-size:clamp(1.25rem,2.3vw,1.65rem);margin:0 0 12px;color:var(--ink)}
   .watch-panel .player{display:block;width:100%;max-width:none;margin-inline:auto;aspect-ratio:16/9}
-  .watch-short .player{aspect-ratio:9/16;max-width:280px}
+  .watch-short .player{aspect-ratio:9/16;max-width:min(100%,250px)}
   .watch-more{display:inline-block;margin-top:12px;padding:6px 3px;color:var(--ink);font-weight:700;text-underline-offset:3px}
-  @media(max-width:700px){.watch-pair{grid-template-columns:minmax(0,1fr);gap:20px}.watch-short .player{max-width:min(100%,250px)}}
+  /* 9:16 + 16:9 share one height: split their combined widths in 81:256.
+     Subtract the gap, both cards' side padding and their four borders first. */
+  @media(min-width:861px){
+    .watch-pair{container-type:inline-size;grid-template-columns:minmax(0,calc((100% - var(--watch-gap) - 4 * var(--watch-pad) - 8px) * .240356083086 + 2 * var(--watch-pad) + 4px)) minmax(0,1fr)}
+    .watch-short .player{max-width:none}
+    .watch-panel{display:flex;flex-direction:column;align-items:stretch}
+    .watch-panel h3{white-space:nowrap}
+    .watch-more{display:flex;align-items:center;justify-content:center;min-height:3em;margin-top:12px;flex:1}
+    @supports(width:1cqw){.watch-panel .player{height:calc((100cqw - var(--watch-gap) - 4 * var(--watch-pad) - 8px) / 2.340277777778)}}
+  }
+  /* Mobile browser chrome can expand/collapse while scrolling. Anchor both
+     layers in the same stable small viewport so the toy rings and launch
+     coordinates remain aligned without vertical jumps. Older browsers use
+     the original fixed inset fallback. */
+  @supports(height:100svh){@media(max-width:1199px){.soap-bubble-rails,.soap-character-rails{top:0;bottom:auto;height:100svh}}}
 </style>
 </head>
 <body id="top">
