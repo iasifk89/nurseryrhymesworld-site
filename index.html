@@ -285,8 +285,8 @@
 .site-header{isolation:isolate;background:linear-gradient(180deg,#bce9ff,var(--sky))}
 .site-header>.wrap{position:relative;z-index:2}
 .header-sky{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.header-sky svg{width:100%;height:100%;display:block;opacity:.62}
-.cloud-drift{animation:nrw-cloud-drift 38s ease-in-out infinite alternate;transform-box:fill-box}
+.header-sky svg{width:100%;height:100%;display:block;opacity:.94}
+.cloud-drift{animation:nrw-header-cloud-loop 180s linear infinite;transform-box:view-box}
 .playful-rails{pointer-events:none;position:fixed;inset:0;z-index:8;overflow:hidden;display:none}
 .float-shape{position:absolute;bottom:-155px;display:block;animation:nrw-float var(--duration) var(--delay) linear infinite;opacity:0;will-change:transform;pointer-events:none;--float-dx:5px}
 .float-shape.left{left:var(--lane)}.float-shape.right{right:var(--lane);--float-dx:-5px}
@@ -302,6 +302,7 @@
 .scene-duck{animation:nrw-duck 5s ease-in-out infinite alternate}
 .scene-boat{animation:nrw-boat 4s ease-in-out infinite alternate;transform-origin:1342px 187px}
 .cow-tail{animation:nrw-tail 3.5s ease-in-out infinite alternate;transform-origin:-18px 34px}
+@keyframes nrw-header-cloud-loop{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
 @keyframes nrw-cloud-drift{from{translate:-12px 0}to{translate:24px 0}}
 @keyframes nrw-float{0%{transform:translate3d(0,0,0) rotate(-6deg);opacity:0}8%{opacity:var(--float-opacity,.72)}50%{transform:translate3d(var(--float-dx),calc(-50vh - 78px),0) rotate(6deg)}92%{opacity:var(--float-opacity,.72)}100%{transform:translate3d(0,calc(-100vh - 180px),0) rotate(-6deg);opacity:0}}
 @keyframes nrw-waves{from{translate:0 0}to{translate:7px 0}}
@@ -310,7 +311,7 @@
 @keyframes nrw-tail{from{rotate:-4deg}to{rotate:8deg}}
 /* Reserve an unobstructed lane for the larger moving artwork on broad screens. */
 @media(min-width:1200px) and (prefers-reduced-motion:no-preference){.playful-rails{display:block}.wrap{padding-inline:max(clamp(20px,2vw,96px),clamp(83px,7vw,104px))}}
-@media(max-width:600px){.header-sky svg{opacity:.35}.footer-landscape svg{min-height:0;max-height:none}}
+@media(max-width:600px){.header-sky svg{opacity:.79}.footer-landscape svg{min-height:0;max-height:none}}
 @media(prefers-reduced-motion:reduce){.cloud-drift,.scene-clouds,.scene-waves,.scene-duck,.scene-boat,.cow-tail{animation:none!important}.playful-rails{display:none!important}}
 @media print{.playful-rails,.header-sky{display:none!important}}
 
@@ -331,12 +332,20 @@
 <header class="site-header">
   <div class="header-sky" aria-hidden="true">
   <svg viewBox="0 0 1440 100" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <g class="cloud-drift" fill="#fff" opacity=".72">
-      <path d="M-50 68q-18 0-18-12t19-13q7-20 25-20 21 0 29 18 21-5 28 10 20 0 20 17Z" transform="translate(60 -17)"/>
-      <path d="M0 70q-13 0-13-12t16-13q6-20 25-20 24 0 31 17 16-6 25 7 17 2 17 14v7Z" transform="translate(269 7) scale(1.2)"/>
-      <path d="M0 70q-16 0-16-14t21-13q7-20 28-20 23 0 29 17 18-5 25 10 18 1 18 20Z" transform="translate(636 -19) scale(.8)"/>
-      <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(1012 5) scale(1.1)"/>
-      <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(1390 -14) scale(.9)"/>
+    <defs>
+      <g id="nrw-header-cloud-bank" fill="#fff">
+        <path d="M-50 68q-18 0-18-12t19-13q7-20 25-20 21 0 29 18 21-5 28 10 20 0 20 17Z" transform="translate(83 -12) scale(1.32)"/>
+        <path d="M0 70q-13 0-13-12t16-13q6-20 25-20 24 0 31 17 16-6 25 7 17 2 17 14v7Z" transform="translate(230 -5) scale(1.48)"/>
+        <path d="M0 70q-16 0-16-14t21-13q7-20 28-20 23 0 29 17 18-5 25 10 18 1 18 20Z" transform="translate(450 3) scale(1.05)"/>
+        <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(650 -8) scale(1.43)"/>
+        <path d="M0 70q-16 0-16-14t21-13q7-20 28-20 23 0 29 17 18-5 25 10 18 1 18 20Z" transform="translate(890 6) scale(1.1)"/>
+        <path d="M0 70q-15 0-15-13t18-13q8-19 27-19 21 0 28 18 19-6 27 7 20 1 20 20Z" transform="translate(1080 -12) scale(1.5)"/>
+        <path d="M0 70q-13 0-13-12t16-13q6-20 25-20 24 0 31 17 16-6 25 7 17 2 17 14v7Z" transform="translate(1320 3) scale(1.15)"/>
+      </g>
+    </defs>
+    <g class="cloud-drift" opacity=".88">
+      <use href="#nrw-header-cloud-bank"/>
+      <use href="#nrw-header-cloud-bank" x="1440"/>
     </g>
     <g fill="#fff" opacity=".34"><ellipse cx="180" cy="95" rx="92" ry="11"/><ellipse cx="890" cy="95" rx="88" ry="13"/></g>
   </svg>
