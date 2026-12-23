@@ -315,6 +315,21 @@
 @media(prefers-reduced-motion:reduce){.cloud-drift,.scene-clouds,.scene-waves,.scene-duck,.scene-boat,.cow-tail{animation:none!important}.playful-rails{display:none!important}}
 @media print{.playful-rails,.header-sky{display:none!important}}
 
+
+/* Two friendly soap-bubble machines on the side walls. Original vector art; no JS. */
+.soap-bubble-rails{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:7;--machine-w:64px;--machine-bottom:18px;--bubble-start:53px;--bubble-rise-base:calc(var(--machine-bottom) + 42px)}
+.soap-bubble-machine{position:absolute;bottom:var(--machine-bottom);width:var(--machine-w);height:auto;filter:drop-shadow(0 3px 4px #22306b30)}
+.soap-bubble-machine.left{left:4px}.soap-bubble-machine.right{right:4px;transform:scaleX(-1)}
+.soap-stream{position:absolute;inset:0;pointer-events:none;--direction:1}
+.soap-stream.right{--direction:-1}
+.soap-puff{position:absolute;left:var(--bubble-start);bottom:var(--bubble-rise-base);width:var(--size);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ring,#78c8ed);background:radial-gradient(circle at 29% 22%,#fff 0 7%,#fffc 9%,transparent 18%),radial-gradient(circle at 72% 78%,#ed9fe133,transparent 42%),radial-gradient(circle at 45% 42%,#edfbff12 45%,#a4e3f65c 85%);box-shadow:inset 1px 1px 4px #fff8;opacity:0;animation:nrw-soap-drift var(--speed) var(--delay) linear infinite;will-change:transform;transform-origin:center}
+.soap-stream.right .soap-puff{left:auto;right:var(--bubble-start)}
+@keyframes nrw-soap-drift{0%{transform:translate3d(0,0,0) scale(.36);opacity:0}9%{opacity:.66}35%{transform:translate3d(calc(var(--direction)*var(--travel)*.7),calc(var(--rise)*.32),0) scale(.78);opacity:.56}72%{transform:translate3d(calc(var(--direction)*var(--travel)),calc(var(--rise)*.7),0) scale(1);opacity:.42}100%{transform:translate3d(calc(var(--direction)*var(--travel)*.45),var(--rise),0) scale(1.12);opacity:0}}
+@media(max-width:1199px){.soap-bubble-rails{--machine-w:36px;--machine-bottom:10px;--bubble-start:29px;--bubble-rise-base:calc(var(--machine-bottom) + 23px);opacity:.48}.soap-bubble-machine.left{left:1px}.soap-bubble-machine.right{right:1px}.soap-puff{width:min(var(--size),20px);--travel:13px!important}}
+@media(max-width:600px){.soap-bubble-rails{--machine-w:28px;--machine-bottom:9px;--bubble-start:23px;--bubble-rise-base:calc(var(--machine-bottom) + 17px);opacity:.42}.soap-puff{width:min(var(--size),15px);--travel:8px!important}.soap-puff:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.soap-bubble-rails{display:none!important}}
+@media print{.soap-bubble-rails{display:none!important}}
+
 </style>
 </head>
 <body id="top">
@@ -327,6 +342,59 @@
   <span class="float-shape bubble right pink" style="--delay:-21s;--duration:35s;--lane:10px"></span>
   <span class="float-shape balloon right green" style="--delay:-25s;--duration:36s;--lane:5px"></span>
   <span class="float-shape balloon right orange" style="--delay:-3s;--duration:38s;--lane:6px"></span>
+</div>
+
+<div class="soap-bubble-rails" aria-hidden="true">
+  <svg class="soap-bubble-machine left" viewBox="0 0 76 86" aria-hidden="true" focusable="false">
+    <ellipse cx="36" cy="81" rx="31" ry="4" fill="#22306b" opacity=".19"/>
+    <rect x="9" y="70" width="18" height="9" rx="4.5" fill="#168e9a"/><rect x="44" y="70" width="18" height="9" rx="4.5" fill="#168e9a"/>
+    <path d="M22 19V11q0-7 7-7h11q7 0 7 7v8" fill="none" stroke="#ffce55" stroke-width="7" stroke-linecap="round"/>
+    <rect x="7" y="17" width="60" height="56" rx="23" fill="#77e4d4" stroke="#168e9a" stroke-width="2"/>
+    <path d="M12 43q3-18 17-22" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
+    <rect x="17" y="54" width="40" height="13" rx="6" fill="#fff" opacity=".77"/>
+    <circle cx="27" cy="60.5" r="3" fill="#2689d8"/><circle cx="37" cy="60.5" r="3" fill="#ffce55"/><circle cx="47" cy="60.5" r="3" fill="#2689d8"/>
+    <circle cx="58" cy="35" r="15.5" fill="#ffce55" stroke="#168e9a" stroke-width="2"/>
+    <circle cx="60" cy="35" r="10.5" fill="#f4fdff" stroke="#2689d8" stroke-width="3"/>
+    <circle cx="60" cy="35" r="5.3" fill="#c5f3ff" stroke="#2689d8" stroke-width="1.5"/>
+    <circle cx="25" cy="39" r="3" fill="#22306b"/><circle cx="36" cy="39" r="3" fill="#22306b"/>
+    <path d="M26 47q5 4 10 0" fill="none" stroke="#22306b" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="77" cy="24" r="4" fill="#e0f8ff" stroke="#84cbe9" stroke-width="1" opacity=".9"/>
+  </svg>
+  <svg class="soap-bubble-machine right" viewBox="0 0 76 86" aria-hidden="true" focusable="false">
+    <ellipse cx="36" cy="81" rx="31" ry="4" fill="#22306b" opacity=".19"/>
+    <rect x="9" y="70" width="18" height="9" rx="4.5" fill="#b93679"/><rect x="44" y="70" width="18" height="9" rx="4.5" fill="#b93679"/>
+    <path d="M22 19V11q0-7 7-7h11q7 0 7 7v8" fill="none" stroke="#ffde6a" stroke-width="7" stroke-linecap="round"/>
+    <rect x="7" y="17" width="60" height="56" rx="23" fill="#ff9ec7" stroke="#b93679" stroke-width="2"/>
+    <path d="M12 43q3-18 17-22" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
+    <rect x="17" y="54" width="40" height="13" rx="6" fill="#fff" opacity=".77"/>
+    <circle cx="27" cy="60.5" r="3" fill="#9259d1"/><circle cx="37" cy="60.5" r="3" fill="#ffde6a"/><circle cx="47" cy="60.5" r="3" fill="#9259d1"/>
+    <circle cx="58" cy="35" r="15.5" fill="#ffde6a" stroke="#b93679" stroke-width="2"/>
+    <circle cx="60" cy="35" r="10.5" fill="#f4fdff" stroke="#9259d1" stroke-width="3"/>
+    <circle cx="60" cy="35" r="5.3" fill="#c5f3ff" stroke="#9259d1" stroke-width="1.5"/>
+    <circle cx="25" cy="39" r="3" fill="#22306b"/><circle cx="36" cy="39" r="3" fill="#22306b"/>
+    <path d="M26 47q5 4 10 0" fill="none" stroke="#22306b" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="77" cy="24" r="4" fill="#e0f8ff" stroke="#84cbe9" stroke-width="1" opacity=".9"/>
+  </svg>
+  <div class="soap-stream left">
+  <span class="soap-puff" style="--size:16px;--speed:18s;--travel:45px;--rise:-45vh;--delay:-3s;--ring:#74cce9"></span>
+  <span class="soap-puff" style="--size:24px;--speed:23s;--travel:61px;--rise:-72vh;--delay:-9s;--ring:#cd94e8"></span>
+  <span class="soap-puff" style="--size:12px;--speed:15s;--travel:38px;--rise:-58vh;--delay:-1s;--ring:#80d9ef"></span>
+  <span class="soap-puff" style="--size:30px;--speed:28s;--travel:80px;--rise:-89vh;--delay:-16s;--ring:#f5b3db"></span>
+  <span class="soap-puff" style="--size:19px;--speed:21s;--travel:52px;--rise:-64vh;--delay:-12s;--ring:#57c4de"></span>
+  <span class="soap-puff" style="--size:27px;--speed:30s;--travel:73px;--rise:-95vh;--delay:-24s;--ring:#a5b8f5"></span>
+  <span class="soap-puff" style="--size:14px;--speed:17s;--travel:32px;--rise:-51vh;--delay:-5s;--ring:#83dadd"></span>
+  <span class="soap-puff" style="--size:22px;--speed:26s;--travel:66px;--rise:-80vh;--delay:-19s;--ring:#e0a5e6"></span>
+</div>
+  <div class="soap-stream right">
+  <span class="soap-puff" style="--size:16px;--speed:18s;--travel:45px;--rise:-45vh;--delay:-10s;--ring:#74cce9"></span>
+  <span class="soap-puff" style="--size:24px;--speed:23s;--travel:61px;--rise:-72vh;--delay:-16s;--ring:#cd94e8"></span>
+  <span class="soap-puff" style="--size:12px;--speed:15s;--travel:38px;--rise:-58vh;--delay:-8s;--ring:#80d9ef"></span>
+  <span class="soap-puff" style="--size:30px;--speed:28s;--travel:80px;--rise:-89vh;--delay:-23s;--ring:#f5b3db"></span>
+  <span class="soap-puff" style="--size:19px;--speed:21s;--travel:52px;--rise:-64vh;--delay:-19s;--ring:#57c4de"></span>
+  <span class="soap-puff" style="--size:27px;--speed:30s;--travel:73px;--rise:-95vh;--delay:-1s;--ring:#a5b8f5"></span>
+  <span class="soap-puff" style="--size:14px;--speed:17s;--travel:32px;--rise:-51vh;--delay:-12s;--ring:#83dadd"></span>
+  <span class="soap-puff" style="--size:22px;--speed:26s;--travel:66px;--rise:-80vh;--delay:-0s;--ring:#e0a5e6"></span>
+</div>
 </div>
 
 <header class="site-header">
