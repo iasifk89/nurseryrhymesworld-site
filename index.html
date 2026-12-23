@@ -365,6 +365,9 @@ footer{background:#392c43;color:#f0e7f4;padding:28px 0 34px}footer .api{color:#d
 @media(max-width:1100px){.person{width:calc((100% - 56px)/5)}}
 @media(max-width:860px){.person{width:calc((100% - 28px)/3)}}
 @media(max-width:480px){.person{width:calc((100% - 10px)/2)}.person img{height:158px}}
+/* Desktop polish: prevent isolated trailing Z and reduce first-screen depth. */
+@media(min-width:1101px){.topbar .brand{max-width:none;white-space:nowrap;flex-shrink:0}}
+@media(min-width:861px){.hero{padding:clamp(26px,2.6vw,36px) 0}.hero .lede{max-width:52ch;font-size:1.08rem;margin-top:14px}.wordmark .line1{font-size:clamp(2.15rem,4.3vw,3.8rem)}.blocks span{font-size:clamp(2.6rem,4.8vw,4.15rem)}.hero-cta{margin-top:16px}.hero-meta{margin-top:14px}.hero-kicker{margin-bottom:9px}}
 </style>
 </head>
 <body id="top">
