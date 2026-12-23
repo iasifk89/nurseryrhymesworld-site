@@ -373,6 +373,17 @@
 .soap-stream.left{--origin-x:calc(var(--character-edge) + var(--character-w)*.8373 + var(--nrw-hamad-x,0px));--origin-y:calc(var(--machine-bottom) + var(--character-w)*.6769 - var(--nrw-hamad-y,0px))}
 .soap-stream.right{--origin-x:calc(var(--character-edge) + var(--character-w)*.8528 - var(--nrw-alayna-x,0px));--origin-y:calc(var(--machine-bottom) + var(--character-w)*.6415 - var(--nrw-alayna-y,0px))}
 
+
+  /* Independent native channel playlists: Shorts first, full songs second. */
+  #watch .watch-heading{text-align:center;margin-bottom:24px}
+  #watch .watch-heading .section-lede{margin-inline:auto;max-width:64ch}
+  .watch-pair{display:grid;grid-template-columns:minmax(0,clamp(200px,24%,290px)) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start;max-width:1280px;margin-inline:auto}
+  .watch-panel{min-width:0;padding:clamp(12px,1.5vw,20px);background:var(--card);border:2px solid var(--sky-deep);border-radius:var(--radius-big);box-shadow:0 4px 0 var(--sky-deep);text-align:center}
+  .watch-panel h3{font-size:clamp(1.25rem,2.3vw,1.65rem);margin:0 0 12px;color:var(--ink)}
+  .watch-panel .player{display:block;width:100%;max-width:none;margin-inline:auto;aspect-ratio:16/9}
+  .watch-short .player{aspect-ratio:9/16;max-width:280px}
+  .watch-more{display:inline-block;margin-top:12px;padding:6px 3px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+  @media(max-width:700px){.watch-pair{grid-template-columns:minmax(0,1fr);gap:20px}.watch-short .player{max-width:min(100%,250px)}}
 </style>
 </head>
 <body id="top">
@@ -480,13 +491,24 @@
 </div>
 
 <main>
-  <section id="watch">
-    <div class="wrap split">
-      <div>
-        <h2>Watch the newest songs</h2>
-        <p class="section-lede">Every song comes as a full sing-along video with the words on screen, plus a short version for Shorts.</p>
+  <section id="watch" aria-labelledby="watch-heading">
+    <div class="wrap">
+      <div class="watch-heading">
+        <h2 id="watch-heading">Watch the newest songs</h2>
+        <p class="section-lede">Enjoy the newest quick Short or the newest full sing-along video, updated as new videos are published.</p>
       </div>
-      <iframe class="player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUHuJk_CXAflfAHFsubz87yA" title="Newest Nursery Rhymes World Z videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="watch-pair">
+        <article class="watch-panel watch-short" aria-labelledby="latest-short-title">
+          <h3 id="latest-short-title">Latest Short</h3>
+          <iframe class="player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUSHHuJk_CXAflfAHFsubz87yA" title="Newest Nursery Rhymes World Z Shorts" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a class="watch-more" href="https://www.youtube.com/playlist?list=UUSHHuJk_CXAflfAHFsubz87yA" target="_blank" rel="noopener noreferrer">Watch Shorts on YouTube ↗</a>
+        </article>
+        <article class="watch-panel watch-full" aria-labelledby="latest-full-title">
+          <h3 id="latest-full-title">Latest full song</h3>
+          <iframe class="player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFHuJk_CXAflfAHFsubz87yA" title="Newest full Nursery Rhymes World Z songs" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a class="watch-more" href="https://www.youtube.com/playlist?list=UULFHuJk_CXAflfAHFsubz87yA" target="_blank" rel="noopener noreferrer">Watch full songs on YouTube ↗</a>
+        </article>
+      </div>
     </div>
   </section>
 
