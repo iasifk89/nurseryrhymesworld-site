@@ -334,6 +334,14 @@
 }
 @media(max-width:1199px){.soap-bubble-rails{--machine-w:36px;--machine-bottom:10px}.soap-bubble-machine.left{left:1px}.soap-bubble-machine.right{right:1px}.soap-puff{--render-size:clamp(20px,calc(var(--size)*.80),70px)}}
 @media(max-width:600px){.soap-bubble-rails{--machine-w:28px;--machine-bottom:9px}.soap-puff{--render-size:clamp(20px,calc(var(--size)*.68),58px);border-width:1.5px}.soap-puff:nth-child(n+7){display:none}}
+/* Exact original character artwork, clipped to its silhouette, with an SVG soap toy held against each hand. */
+.soap-bubble-rails{--character-w:clamp(86px,7vw,102px);--origin-x:calc(var(--character-w)*.88 + 4px);--origin-y:calc(var(--machine-bottom) + var(--character-w)*.58)}
+.soap-bubble-machine.soap-character{width:var(--character-w);height:auto;filter:drop-shadow(0 3px 6px #22306b33)}
+.soap-bubble-machine.soap-character.right{transform:none}
+.soap-puff.toy-emission{left:calc(var(--origin-x) - var(--render-size)/2);top:auto;bottom:calc(var(--origin-y) - var(--render-size)/2);--flight-distance:calc(100vw - var(--origin-x) + var(--render-size))}
+.soap-stream.right .soap-puff.toy-emission{left:auto;right:calc(var(--origin-x) - var(--render-size)/2)}
+@media(max-width:1199px){.soap-bubble-rails{--character-w:52px}}
+@media(max-width:600px){.soap-bubble-rails{--character-w:44px}.soap-puff.toy-emission{display:block!important}}
 @media(prefers-reduced-motion:reduce){.soap-bubble-rails{display:none!important}}
 @media print{.soap-bubble-rails{display:none!important}}
 
@@ -352,36 +360,8 @@
 </div>
 
 <div class="soap-bubble-rails" aria-hidden="true">
-  <svg class="soap-bubble-machine left" viewBox="0 0 76 86" aria-hidden="true" focusable="false">
-    <ellipse cx="36" cy="81" rx="31" ry="4" fill="#22306b" opacity=".19"/>
-    <rect x="9" y="70" width="18" height="9" rx="4.5" fill="#168e9a"/><rect x="44" y="70" width="18" height="9" rx="4.5" fill="#168e9a"/>
-    <path d="M22 19V11q0-7 7-7h11q7 0 7 7v8" fill="none" stroke="#ffce55" stroke-width="7" stroke-linecap="round"/>
-    <rect x="7" y="17" width="60" height="56" rx="23" fill="#77e4d4" stroke="#168e9a" stroke-width="2"/>
-    <path d="M12 43q3-18 17-22" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
-    <rect x="17" y="54" width="40" height="13" rx="6" fill="#fff" opacity=".77"/>
-    <circle cx="27" cy="60.5" r="3" fill="#2689d8"/><circle cx="37" cy="60.5" r="3" fill="#ffce55"/><circle cx="47" cy="60.5" r="3" fill="#2689d8"/>
-    <circle cx="58" cy="35" r="15.5" fill="#ffce55" stroke="#168e9a" stroke-width="2"/>
-    <circle cx="60" cy="35" r="10.5" fill="#f4fdff" stroke="#2689d8" stroke-width="3"/>
-    <circle cx="60" cy="35" r="5.3" fill="#c5f3ff" stroke="#2689d8" stroke-width="1.5"/>
-    <circle cx="25" cy="39" r="3" fill="#22306b"/><circle cx="36" cy="39" r="3" fill="#22306b"/>
-    <path d="M26 47q5 4 10 0" fill="none" stroke="#22306b" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="77" cy="24" r="4" fill="#e0f8ff" stroke="#84cbe9" stroke-width="1" opacity=".9"/>
-  </svg>
-  <svg class="soap-bubble-machine right" viewBox="0 0 76 86" aria-hidden="true" focusable="false">
-    <ellipse cx="36" cy="81" rx="31" ry="4" fill="#22306b" opacity=".19"/>
-    <rect x="9" y="70" width="18" height="9" rx="4.5" fill="#b93679"/><rect x="44" y="70" width="18" height="9" rx="4.5" fill="#b93679"/>
-    <path d="M22 19V11q0-7 7-7h11q7 0 7 7v8" fill="none" stroke="#ffde6a" stroke-width="7" stroke-linecap="round"/>
-    <rect x="7" y="17" width="60" height="56" rx="23" fill="#ff9ec7" stroke="#b93679" stroke-width="2"/>
-    <path d="M12 43q3-18 17-22" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
-    <rect x="17" y="54" width="40" height="13" rx="6" fill="#fff" opacity=".77"/>
-    <circle cx="27" cy="60.5" r="3" fill="#9259d1"/><circle cx="37" cy="60.5" r="3" fill="#ffde6a"/><circle cx="47" cy="60.5" r="3" fill="#9259d1"/>
-    <circle cx="58" cy="35" r="15.5" fill="#ffde6a" stroke="#b93679" stroke-width="2"/>
-    <circle cx="60" cy="35" r="10.5" fill="#f4fdff" stroke="#9259d1" stroke-width="3"/>
-    <circle cx="60" cy="35" r="5.3" fill="#c5f3ff" stroke="#9259d1" stroke-width="1.5"/>
-    <circle cx="25" cy="39" r="3" fill="#22306b"/><circle cx="36" cy="39" r="3" fill="#22306b"/>
-    <path d="M26 47q5 4 10 0" fill="none" stroke="#22306b" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="77" cy="24" r="4" fill="#e0f8ff" stroke="#84cbe9" stroke-width="1" opacity=".9"/>
-  </svg>
+  <svg class="soap-bubble-machine soap-character left" viewBox="125 18 400 670" aria-hidden="true" focusable="false"><defs><clipPath id="nrw-hamad-silhouette"><path d="M260 27 C292 24 311 38 325 48 C355 49 367 76 365 119 L363 172 C373 177 377 193 371 208 C366 222 354 228 344 231 C337 248 322 261 305 267 L305 279 C328 283 350 299 363 324 L368 340 L363 348 C374 380 383 415 380 443 L374 475 Q369 491 359 496 Q349 495 350 482 L350 464 L343 455 L341 483 L342 520 L342 549 L318 556 L315 602 L321 615 Q345 635 351 650 L351 665 Q320 677 282 667 L273 656 L278 620 L273 575 L265 556 L246 556 L237 598 L224 618 Q235 637 234 655 L227 667 Q198 676 172 666 L167 659 L173 638 L182 616 L184 557 L177 553 L175 519 L181 476 L178 455 L168 451 L168 470 Q164 495 153 497 L144 486 L138 463 Q137 444 143 419 L151 382 L160 352 L157 343 L158 330 Q172 293 208 279 L219 268 Q202 256 191 239 L185 228 Q170 226 162 211 Q154 199 158 184 L164 177 Q156 143 156 120 Q158 86 181 62 Q204 40 235 31 Z"/></clipPath></defs><image href="people/hamad.webp?v=c3" width="520" height="700" clip-path="url(#nrw-hamad-silhouette)"/><g><rect x="365" y="465" width="22" height="37" rx="11" fill="#ffcf4d" stroke="#177ca3" stroke-width="3" transform="rotate(-8 376 482)"/><rect x="358" y="434" width="87" height="46" rx="22" fill="#62d8dc" stroke="#177ca3" stroke-width="3"/><path d="M369 445 Q381 435 395 442" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="428" cy="457" r="11" fill="#ffcf4d" stroke="#177ca3" stroke-width="2"/><rect x="438" y="445" width="26" height="24" rx="12" fill="#ffcf4d"/><circle cx="479" cy="457" r="29" fill="#e9fbff" fill-opacity=".66" stroke="#177ca3" stroke-width="5"/><circle cx="479" cy="457" r="20" fill="none" stroke="#ffcf4d" stroke-width="5"/><circle cx="479" cy="457" r="9" fill="none" stroke="#62d8dc" stroke-width="4"/><circle cx="479" cy="437" r="5" fill="#ffffff9e"/></g></svg>
+  <svg class="soap-bubble-machine soap-character right" viewBox="0 115 408 573" aria-hidden="true" focusable="false"><defs><clipPath id="nrw-alayna-silhouette"><path d="M256 131 C285 127 309 134 331 145 L345 141 Q367 137 382 147 Q398 156 397 176 L394 193 Q389 208 385 219 L373 222 Q358 217 356 203 L348 188 L339 185 Q349 215 347 244 Q360 246 358 266 Q354 281 339 286 Q331 304 316 314 L307 329 Q331 341 349 365 Q366 391 374 419 L388 457 Q398 475 397 487 Q393 504 385 506 Q377 503 372 492 L365 470 L349 450 L328 420 Q333 452 344 483 L365 539 Q342 553 314 557 L309 585 L319 631 Q325 649 322 665 L315 675 Q295 681 282 676 L275 665 L273 642 L274 624 L268 580 L263 560 L242 560 L236 590 L230 629 Q232 651 227 669 L215 678 L192 678 Q180 675 182 660 L184 643 L188 617 L193 558 Q167 553 146 540 L151 516 L164 484 Q179 450 178 427 L158 454 L150 479 Q150 498 141 506 Q130 507 128 486 L132 467 L142 441 L152 408 Q166 372 184 349 Q207 333 217 321 Q194 309 184 286 L173 281 Q166 276 169 258 L179 246 Q176 228 177 213 L171 195 L158 185 L151 199 Q151 215 138 222 L127 220 L133 210 L133 196 Q132 176 143 155 Q154 139 175 140 L187 146 L195 139 Q219 131 256 131 Z"/></clipPath></defs><image href="people/alayna.webp?v=d5" width="520" height="700" clip-path="url(#nrw-alayna-silhouette)"/><g transform="translate(520 9) scale(-1 1)"><g><rect x="365" y="465" width="22" height="37" rx="11" fill="#ffe478" stroke="#a83e79" stroke-width="3" transform="rotate(-8 376 482)"/><rect x="358" y="434" width="87" height="46" rx="22" fill="#ff92ba" stroke="#a83e79" stroke-width="3"/><path d="M369 445 Q381 435 395 442" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="428" cy="457" r="11" fill="#ffe478" stroke="#a83e79" stroke-width="2"/><rect x="438" y="445" width="26" height="24" rx="12" fill="#ffe478"/><circle cx="479" cy="457" r="29" fill="#e9fbff" fill-opacity=".66" stroke="#a83e79" stroke-width="5"/><circle cx="479" cy="457" r="20" fill="none" stroke="#ffe478" stroke-width="5"/><circle cx="479" cy="457" r="9" fill="none" stroke="#ff92ba" stroke-width="4"/><circle cx="479" cy="437" r="5" fill="#ffffff9e"/></g></g></svg>
   <div class="soap-stream left">
   <span class="soap-puff" style="--size:24px;--speed:3.4s;--entry-y:12%;--drift-y:13vh;--delay:-0.7s;--ring:#54b9e9;--glow:#9de5ff88"></span>
   <span class="soap-puff" style="--size:68px;--speed:5.7s;--entry-y:28%;--drift-y:-12vh;--delay:-2.9s;--ring:#ad6bdc;--glow:#ea9de988"></span>
@@ -391,6 +371,9 @@
   <span class="soap-puff" style="--size:22px;--speed:3.8s;--entry-y:91%;--drift-y:-28vh;--delay:-0.3s;--ring:#909af0;--glow:#b2a8ff88"></span>
   <span class="soap-puff" style="--size:57px;--speed:5.1s;--entry-y:36%;--drift-y:16vh;--delay:-3.8s;--ring:#36c5cd;--glow:#90e8e688"></span>
   <span class="soap-puff" style="--size:76px;--speed:6.8s;--entry-y:74%;--drift-y:-42vh;--delay:-5.5s;--ring:#dd75cc;--glow:#f1a6e688"></span>
+  <span class="soap-puff toy-emission" style="--size:28px;--speed:4.1s;--drift-y:-31vh;--delay:-0.4s;--ring:#54b9e9;--glow:#c8edff8c"></span>
+  <span class="soap-puff toy-emission" style="--size:58px;--speed:5.8s;--drift-y:-59vh;--delay:-2.5s;--ring:#dd75cc;--glow:#c8edff8c"></span>
+  <span class="soap-puff toy-emission" style="--size:37px;--speed:6.4s;--drift-y:-81vh;--delay:-4.1s;--ring:#82bff2;--glow:#c8edff8c"></span>
 </div>
   <div class="soap-stream right">
   <span class="soap-puff" style="--size:28px;--speed:3.7s;--entry-y:19%;--drift-y:18vh;--delay:-1.4s;--ring:#54b9e9;--glow:#9de5ff88"></span>
@@ -401,6 +384,9 @@
   <span class="soap-puff" style="--size:51px;--speed:4.8s;--entry-y:91%;--drift-y:-46vh;--delay:-0.5s;--ring:#909af0;--glow:#b2a8ff88"></span>
   <span class="soap-puff" style="--size:72px;--speed:6.7s;--entry-y:30%;--drift-y:12vh;--delay:-5.1s;--ring:#36c5cd;--glow:#90e8e688"></span>
   <span class="soap-puff" style="--size:36px;--speed:4s;--entry-y:62%;--drift-y:-26vh;--delay:-2.2s;--ring:#dd75cc;--glow:#f1a6e688"></span>
+  <span class="soap-puff toy-emission" style="--size:28px;--speed:4.1s;--drift-y:-31vh;--delay:-2.1s;--ring:#54b9e9;--glow:#c8edff8c"></span>
+  <span class="soap-puff toy-emission" style="--size:58px;--speed:5.8s;--drift-y:-59vh;--delay:-4.2s;--ring:#dd75cc;--glow:#c8edff8c"></span>
+  <span class="soap-puff toy-emission" style="--size:37px;--speed:6.4s;--drift-y:-81vh;--delay:-5.8s;--ring:#82bff2;--glow:#c8edff8c"></span>
 </div>
 </div>
 
