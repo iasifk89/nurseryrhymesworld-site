@@ -386,6 +386,16 @@
      coordinates remain aligned without vertical jumps. Older browsers use
      the original fixed inset fallback. */
   @supports(height:100svh){@media(max-width:1199px){.soap-bubble-rails,.soap-character-rails{top:0;bottom:auto;height:100svh}}}
+
+  /* The header is full bleed independently of the content's decorative rails. */
+  .site-header>.wrap{width:100%;max-width:none;padding-inline:clamp(10px,2vw,28px)}
+  @media(min-width:980px){
+    .site-header .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}
+    .site-header .topbar>.brand{justify-self:start}
+    .site-header .topbar>nav{justify-self:center}
+    .site-header .topbar>.ksn-brand-box{justify-self:end}
+  }
+  @media(min-width:861px) and (max-width:979px){.site-header .topbar{gap:12px}.site-header .topbar nav{gap:12px}}
 </style>
 </head>
 <body id="top">
