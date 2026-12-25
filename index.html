@@ -458,6 +458,17 @@
 .nrw-banner-children .nrw-banner-person:nth-child(3) figcaption,.nrw-banner-children .nrw-banner-person:nth-child(4) figcaption,.nrw-banner-children .nrw-banner-person:nth-child(5) figcaption{background:#f4f1fb;color:#50466f}
 .nrw-banner-cast .nrw-banner-person.nrw-banner-lead{border-color:#eac977;box-shadow:0 4px 12px #efba6430}
 .nrw-banner-cast .nrw-banner-person.nrw-banner-lead figcaption{background:#fff2c8;color:#715320}
+
+/* Portrait: one consistent grid, all thirteen cards equal width and height. */
+@media(max-width:540px) and (orientation:portrait){
+ .nrw-banner-cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;align-items:stretch}
+ .nrw-banner-adults,.nrw-banner-children{display:contents}
+ .nrw-banner-cast .nrw-banner-person{box-sizing:border-box;width:100%;height:100%;min-height:0;flex:none;padding:4px 3px;justify-content:flex-start}
+ .nrw-banner-adults .nrw-banner-person:nth-last-child(3){grid-column:auto}
+ .nrw-banner-children .nrw-banner-person:last-child{grid-column:2}
+ #follow .nrw-banner-cast .nrw-banner-person img{max-height:none;height:auto;width:100%;aspect-ratio:520/700;object-fit:contain}
+ .nrw-banner-cast .nrw-banner-person figcaption{display:flex;align-items:center;justify-content:center;min-height:20px;line-height:1.2;width:max-content;max-width:100%;margin:4px auto 0;text-align:center}
+}
 </style>
 </head>
 <body id="top">
@@ -574,8 +585,8 @@
       <div class="watch-pair">
         <article class="watch-panel watch-short" aria-labelledby="latest-short-title">
           <h3 id="latest-short-title">Latest Short</h3>
-          <iframe class="player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUSHHuJk_CXAflfAHFsubz87yA" title="Newest Nursery Rhymes World Z Shorts" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          <a class="watch-more" href="https://www.youtube.com/playlist?list=UUSHHuJk_CXAflfAHFsubz87yA" target="_blank" rel="noopener noreferrer">Watch Shorts on YouTube ↗</a>
+          <iframe class="player" id="nrw-latest-short" data-nrw-latest-short="SP4ZYa7xwLQ" data-nrw-published="2026-12-25T04:16:08+00:00" src="https://www.youtube-nocookie.com/embed/SP4ZYa7xwLQ?rel=0" title="Newest Nursery Rhymes World Z Short" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a class="watch-more" href="https://www.youtube.com/channel/UCHuJk_CXAflfAHFsubz87yA/shorts" target="_blank" rel="noopener noreferrer">Watch Shorts on YouTube ↗</a>
         </article>
         <article class="watch-panel watch-full" aria-labelledby="latest-full-title">
           <h3 id="latest-full-title">Latest full song</h3>
